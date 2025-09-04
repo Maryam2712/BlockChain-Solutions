@@ -1,13 +1,174 @@
+/* Reset + base */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #e8e8e8;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Global background applied to ALL pages */
+.appBg {
+  min-height: 100%;
+  /* Deep black base with purple top glow + warm gold bottom-left glow */
+  background:
+    radial-gradient(80% 70% at 20% 85%, rgba(165, 145, 60, 0.35) 0%, rgba(0,0,0,0) 60%),
+    radial-gradient(70% 60% at 35% 0%, rgba(89, 53, 152, 0.55) 0%, rgba(0,0,0,0) 62%),
+    #0a0a0a;
+  background-attachment: fixed;
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+.gradient-title {
+  background: linear-gradient(90deg, #a87cff 0%, #ffae45 65%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-outline,
+.btn-ghost,
+.btn-primary {
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Hero page buttons (About/Contact) */
+.btn-outline {
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.2);
+  color: #fff;
+  transition: 0.2s ease;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.35); transform: translateY(-1px); }
+
+/* Primary button (Sign In) */
+.btn-primary {
+  width: 100%;
+  border: none;
+  background: linear-gradient(90deg, #6e38c7 0%, #472b72 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* Auth Inputs */
+.input {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: #ffffff;
+  color: #121212;
+  padding: 0 12px;
+  outline: none;
+}
+.input::placeholder { color: #9aa0a6; }
+
+/* Card */
+.card {
+  width: 420px;
+  background: rgba(22, 15, 31, 0.92);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+  backdrop-filter: blur(8px);
+}
+.card h3 { margin: 0 0 14px; font-weight: 700; }
+
+/* Divider */
+.divider {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  color: #b9b9b9;
+  opacity: 0.85;
+  margin: 14px 0 18px;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  background: rgba(255,255,255,0.12);
+}
+
+/* Social row (simple placeholders) */
+.socials {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 14px;
+}
+.social {
+  height: 46px;
+  width: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111;
+  font-weight: 800;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Top navbar (dashboards) */
+.topbar {
+  height: 64px;
+  display: grid;
+  grid-template-columns: 240px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 0 20px;
+  background: rgba(18, 18, 18, 0.7);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
+}
+.topbar .left {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.topbar .center {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+.topbar .center a {
+  color: #d9d9d9;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.topbar .center a.active {
+  background: rgba(255,255,255,0.08);
+}
+.topbar .right .logout {
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Placeholder page content boxes */
+.boxGrid {
+  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.box {
+  min-height: 140px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 16px;
 }
